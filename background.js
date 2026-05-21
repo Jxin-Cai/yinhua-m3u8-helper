@@ -1,5 +1,11 @@
 const m3u8Urls = new Map();
 
+chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
+  if (changeInfo.url || changeInfo.status === 'loading') {
+    m3u8Urls.delete(tabId);
+  }
+});
+
 chrome.webRequest.onBeforeRequest.addListener(
   (details) => {
     if (details.url.includes('.m3u8')) {

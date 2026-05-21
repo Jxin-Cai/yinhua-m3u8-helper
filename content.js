@@ -52,9 +52,20 @@ function showUrl(url) {
   urlDiv.textContent = url;
 }
 
+function resetPanel() {
+  currentM3u8Url = null;
+  if (!panel) return;
+
+  panel.querySelector('.ym-status').textContent = '正在监听视频地址...';
+  panel.querySelector('.ym-btn').style.display = 'none';
+  panel.querySelector('.ym-copy').style.display = 'none';
+  panel.querySelector('.ym-url').style.display = 'none';
+}
+
 createPanel();
 
 chrome.runtime.sendMessage({ type: 'GET_M3U8' }, (response) => {
+  if (chrome.runtime.lastError) return;
   if (response && response.url) {
     showUrl(response.url);
   }
@@ -63,5 +74,8 @@ chrome.runtime.sendMessage({ type: 'GET_M3U8' }, (response) => {
 chrome.runtime.onMessage.addListener((msg) => {
   if (msg.type === 'M3U8_FOUND') {
     showUrl(msg.url);
+  }
+  if (msg.type === 'PAGE_NAVIGATED') {
+    resetPanel();
   }
 });
