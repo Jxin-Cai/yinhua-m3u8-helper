@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
   "name": "樱花动漫 M3U8 提取器",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "从樱花动漫播放页提取 m3u8 视频地址，方便使用本地播放器观看（解决网页播放器长时间播放后声音异常的问题）",
   "permissions": ["webRequest", "tabs"],
   "host_permissions": [
     "https://www.yinhuadm.cc/*",
     "https://player.mcue.cc/*",
-    "https://*.lzcdn27.com/*"
+    "*://*/*.m3u8*"
   ],
   "background": {
     "service_worker": "background.js"

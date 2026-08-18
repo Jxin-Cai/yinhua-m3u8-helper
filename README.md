@@ -37,7 +37,7 @@ Chrome 浏览器插件，用于解决 [樱花动漫](https://www.yinhuadm.cc) �
 ## 适用网站
 
 - `https://www.yinhuadm.cc`（樱花动漫）
-- 使用 `player.mcue.cc` 播放器且视频源来自 `lzcdn27.com` 的站点
+- 使用 `player.mcue.cc` 播放器的站点（视频 CDN 不限，自动识别 `.m3u8`）
 
 ## 注意事项
 

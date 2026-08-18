@@ -71,6 +71,13 @@ chrome.runtime.sendMessage({ type: 'GET_M3U8' }, (response) => {
   }
 });
 
+setTimeout(() => {
+  if (!currentM3u8Url && panel) {
+    panel.querySelector('.ym-status').textContent =
+      '暂未捕获到地址，请确认视频已开始播放';
+  }
+}, 8000);
+
 chrome.runtime.onMessage.addListener((msg) => {
   if (msg.type === 'M3U8_FOUND') {
     showUrl(msg.url);
