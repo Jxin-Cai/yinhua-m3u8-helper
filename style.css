@@ -1,94 +1,332 @@
+#yinhua-m3u8-panel,
+#yinhua-m3u8-launcher {
+  --ym-ink: #3a2430;
+  --ym-muted: #937784;
+  --ym-blush: #ff8fab;
+  --ym-sakura: #ff5d8f;
+  --ym-line: rgba(255, 93, 143, 0.2);
+  --ym-ready: #2f9e7a;
+  --ym-warn: #c9842a;
+}
+
+#yinhua-m3u8-panel,
+#yinhua-m3u8-launcher,
+#yinhua-m3u8-panel *,
+#yinhua-m3u8-launcher * {
+  box-sizing: border-box;
+}
+
 #yinhua-m3u8-panel {
   position: fixed;
-  top: 80px;
+  top: 72px;
   right: 20px;
-  z-index: 999999;
-  width: 320px;
-  background: #1a1a2e;
-  border: 1px solid #e94560;
-  border-radius: 8px;
-  box-shadow: 0 4px 20px rgba(233, 69, 96, 0.3);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #eee;
-  font-size: 14px;
+  z-index: 2147483646;
+  width: 340px;
+  padding: 16px 16px 18px;
+  color: var(--ym-ink);
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(255, 141, 171, 0.2), transparent 48%),
+    linear-gradient(180deg, #fffefd 0%, #fff3f6 100%);
+  border: 1px solid var(--ym-line);
+  border-radius: 20px;
+  box-shadow:
+    0 18px 40px rgba(90, 28, 48, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.85) inset;
   overflow: hidden;
+  isolation: isolate;
+  animation: ym-rise 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#yinhua-m3u8-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #ffd0dc, var(--ym-sakura) 46%, #ffc2d4);
+}
+
+#yinhua-m3u8-panel[hidden],
+#yinhua-m3u8-launcher[hidden] {
+  display: none !important;
+}
+
+#yinhua-m3u8-panel .ym-glow {
+  position: absolute;
+  top: -38px;
+  right: -24px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(255, 141, 171, 0.28), transparent 68%);
+  pointer-events: none;
+}
+
+#yinhua-m3u8-panel .ym-header,
+#yinhua-m3u8-panel .ym-body,
+#yinhua-m3u8-panel .ym-actions,
+#yinhua-m3u8-panel .ym-brand,
+#yinhua-m3u8-panel .ym-heading,
+#yinhua-m3u8-panel .ym-status {
+  display: flex;
 }
 
 #yinhua-m3u8-panel .ym-header {
-  display: flex;
-  justify-content: space-between;
+  position: relative;
   align-items: center;
-  padding: 8px 12px;
-  background: #16213e;
-  border-bottom: 1px solid #e94560;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 2px 0 14px;
+}
+
+#yinhua-m3u8-panel .ym-brand {
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+#yinhua-m3u8-panel .ym-heading {
+  flex-direction: column;
+  gap: 2px;
 }
 
 #yinhua-m3u8-panel .ym-title {
-  font-weight: bold;
-  font-size: 13px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+#yinhua-m3u8-panel .ym-kicker {
+  font-size: 11px;
+  color: var(--ym-muted);
+}
+
+#yinhua-m3u8-panel .ym-close,
+#yinhua-m3u8-launcher {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
 }
 
 #yinhua-m3u8-panel .ym-close {
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 93, 143, 0.08);
+  color: #b06b7e;
   font-size: 18px;
   line-height: 1;
-  color: #aaa;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
 }
 
 #yinhua-m3u8-panel .ym-close:hover {
-  color: #e94560;
+  background: var(--ym-sakura);
+  color: #fff;
+  transform: rotate(90deg);
 }
 
 #yinhua-m3u8-panel .ym-body {
-  padding: 12px;
+  position: relative;
+  flex-direction: column;
+  gap: 12px;
 }
 
 #yinhua-m3u8-panel .ym-status {
-  margin-bottom: 8px;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(255, 93, 143, 0.1);
+  border-radius: 12px;
+}
+
+#yinhua-m3u8-panel.ym-state-listening .ym-status {
+  background: rgba(255, 93, 143, 0.07);
+  border-color: rgba(255, 93, 143, 0.14);
+}
+
+#yinhua-m3u8-panel.ym-state-ready .ym-status {
+  background: rgba(47, 158, 122, 0.08);
+  border-color: rgba(47, 158, 122, 0.16);
+}
+
+#yinhua-m3u8-panel.ym-state-empty .ym-status {
+  background: rgba(201, 132, 42, 0.08);
+  border-color: rgba(201, 132, 42, 0.16);
+}
+
+#yinhua-m3u8-panel .ym-status-text {
+  color: var(--ym-muted);
   font-size: 12px;
-  color: #aaa;
+}
+
+#yinhua-m3u8-panel .ym-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ym-blush);
+  box-shadow: 0 0 0 4px rgba(255, 143, 171, 0.16);
+  flex-shrink: 0;
+}
+
+#yinhua-m3u8-panel.ym-state-listening .ym-dot {
+  animation: ym-pulse 1.4s ease-in-out infinite;
+}
+
+#yinhua-m3u8-panel.ym-state-ready .ym-dot {
+  background: var(--ym-ready);
+  box-shadow: 0 0 0 4px rgba(47, 158, 122, 0.14);
+}
+
+#yinhua-m3u8-panel.ym-state-ready .ym-status-text {
+  color: #2a6b55;
+  font-weight: 600;
+}
+
+#yinhua-m3u8-panel.ym-state-empty .ym-dot {
+  background: var(--ym-warn);
+  box-shadow: 0 0 0 4px rgba(201, 132, 42, 0.14);
+}
+
+#yinhua-m3u8-panel.ym-state-empty .ym-status-text {
+  color: #8a5a1f;
+}
+
+#yinhua-m3u8-panel .ym-actions {
+  gap: 8px;
+}
+
+#yinhua-m3u8-panel .ym-actions:has([hidden]:nth-child(1)):has([hidden]:nth-child(2)) {
+  display: none;
+}
+
+#yinhua-m3u8-panel .ym-btn,
+#yinhua-m3u8-panel .ym-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: transform 0.18s, box-shadow 0.18s, background 0.18s, color 0.18s;
+}
+
+#yinhua-m3u8-panel .ym-btn[hidden],
+#yinhua-m3u8-panel .ym-copy[hidden],
+#yinhua-m3u8-panel .ym-url[hidden] {
+  display: none !important;
 }
 
 #yinhua-m3u8-panel .ym-btn {
-  display: inline-block;
-  padding: 8px 16px;
-  background: #e94560;
+  flex: 1.35;
   color: #fff;
-  text-decoration: none;
-  border-radius: 4px;
-  font-size: 13px;
-  font-weight: bold;
-  margin-right: 8px;
-  transition: background 0.2s;
-}
-
-#yinhua-m3u8-panel .ym-btn:hover {
-  background: #ff6b6b;
+  background: linear-gradient(180deg, #ff7aa3 0%, var(--ym-sakura) 100%);
+  box-shadow: 0 8px 16px rgba(255, 93, 143, 0.28);
 }
 
 #yinhua-m3u8-panel .ym-copy {
-  padding: 8px 12px;
-  background: #0f3460;
-  color: #eee;
-  border: 1px solid #e94560;
-  border-radius: 4px;
+  flex: 1;
+  color: var(--ym-sakura);
+  background: #fff;
+  border: 1px solid rgba(255, 93, 143, 0.22);
   cursor: pointer;
-  font-size: 12px;
-  transition: background 0.2s;
 }
 
+#yinhua-m3u8-panel .ym-btn:hover,
 #yinhua-m3u8-panel .ym-copy:hover {
-  background: #1a4a7a;
+  transform: translateY(-1px);
+}
+
+#yinhua-m3u8-panel .ym-btn:hover {
+  box-shadow: 0 10px 18px rgba(255, 93, 143, 0.36);
+}
+
+#yinhua-m3u8-panel .ym-copy:hover,
+#yinhua-m3u8-panel .ym-copy.is-copied {
+  background: #fff0f4;
+}
+
+#yinhua-m3u8-panel .ym-copy.is-copied {
+  color: var(--ym-ready);
+  border-color: rgba(47, 158, 122, 0.28);
 }
 
 #yinhua-m3u8-panel .ym-url {
-  margin-top: 10px;
-  padding: 8px;
-  background: #0f3460;
-  border-radius: 4px;
-  font-size: 11px;
+  max-height: 76px;
+  padding: 10px 12px;
+  overflow: auto;
+  border-radius: 12px;
+  background: #4a3140;
+  color: #ffe4ec;
+  box-shadow: inset 3px 0 0 var(--ym-sakura);
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   word-break: break-all;
-  color: #7ec8e3;
-  max-height: 60px;
-  overflow-y: auto;
+  user-select: all;
+}
+
+#yinhua-m3u8-panel .ym-url::-webkit-scrollbar {
+  width: 6px;
+}
+
+#yinhua-m3u8-panel .ym-url::-webkit-scrollbar-thumb {
+  background: rgba(255, 214, 227, 0.35);
+  border-radius: 999px;
+}
+
+#yinhua-m3u8-panel .ym-mark,
+#yinhua-m3u8-launcher .ym-mark {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: block;
+}
+
+#yinhua-m3u8-launcher {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 2147483646;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fffdfc 0%, #fff0f4 100%);
+  box-shadow: 0 10px 24px rgba(90, 28, 48, 0.18);
+  border: 1px solid var(--ym-line);
+  display: grid;
+  place-items: center;
+  animation: ym-rise 0.28s ease;
+}
+
+#yinhua-m3u8-launcher:hover {
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 12px 28px rgba(90, 28, 48, 0.22);
+}
+
+@keyframes ym-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ym-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.72); opacity: 0.55; }
 }
