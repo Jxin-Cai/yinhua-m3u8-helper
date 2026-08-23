@@ -2,6 +2,19 @@ let currentM3u8Url = null;
 let panel = null;
 let launcher = null;
 
+const SAKURA_MARK = `
+  <svg class="ym-mark" viewBox="0 0 32 32" aria-hidden="true">
+    <g fill="#ff8fab">
+      <ellipse cx="16" cy="8.2" rx="4" ry="6.6"></ellipse>
+      <ellipse cx="16" cy="8.2" rx="4" ry="6.6" transform="rotate(72 16 16)"></ellipse>
+      <ellipse cx="16" cy="8.2" rx="4" ry="6.6" transform="rotate(144 16 16)"></ellipse>
+      <ellipse cx="16" cy="8.2" rx="4" ry="6.6" transform="rotate(216 16 16)"></ellipse>
+      <ellipse cx="16" cy="8.2" rx="4" ry="6.6" transform="rotate(288 16 16)"></ellipse>
+    </g>
+    <circle cx="16" cy="16" r="3.1" fill="#ffd76a"></circle>
+  </svg>
+`;
+
 function createPanel() {
   panel = document.createElement('div');
   panel.id = 'yinhua-m3u8-panel';
@@ -10,14 +23,7 @@ function createPanel() {
     <div class="ym-glow"></div>
     <div class="ym-header">
       <div class="ym-brand">
-        <span class="ym-mark" aria-hidden="true">
-          <span class="ym-petal"></span>
-          <span class="ym-petal"></span>
-          <span class="ym-petal"></span>
-          <span class="ym-petal"></span>
-          <span class="ym-petal"></span>
-          <span class="ym-center"></span>
-        </span>
+        ${SAKURA_MARK}
         <div class="ym-heading">
           <span class="ym-title">樱花 M3U8</span>
           <span class="ym-kicker">播放源提取</span>
@@ -44,16 +50,7 @@ function createPanel() {
   launcher.type = 'button';
   launcher.hidden = true;
   launcher.setAttribute('aria-label', '展开 M3U8 提取面板');
-  launcher.innerHTML = `
-    <span class="ym-mark" aria-hidden="true">
-      <span class="ym-petal"></span>
-      <span class="ym-petal"></span>
-      <span class="ym-petal"></span>
-      <span class="ym-petal"></span>
-      <span class="ym-petal"></span>
-      <span class="ym-center"></span>
-    </span>
-  `;
+  launcher.innerHTML = SAKURA_MARK;
   document.body.appendChild(launcher);
 
   panel.querySelector('.ym-close').addEventListener('click', () => {
